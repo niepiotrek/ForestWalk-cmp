@@ -5,4 +5,3 @@
 
 
 ## Struktura projektu
-...
