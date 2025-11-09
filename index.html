@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForwestWalk - Edytor Map Muzycznych</title>
+    <link rel="stylesheet" href="css/layouts/main.css">
+    <link rel="stylesheet" href="css/layouts/sidebar.css">
+    <link rel="stylesheet" href="css/components/map-canvas.css">
+    <link rel="stylesheet" href="css/components/zone-editor.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>🌲 ForestWalk Composer v0.2.0</h1>
+        </header>
+        <div class="main-container">
+            <div class="toolbar">
+                <button id="btn-load-map">🗺️ Wczytaj</button>
+
+                <button id="btn-save-project">💾 Zapisz</button>
+                <button id="btn-export-json">📤 Eksport</button>
+                <div class="tool-separator">|</div>
+                <button id="btn-select" class="tool-btn active" data-tool="select">↘️ Zaznacz</button>
+                <button id="btn-draw-zone">▭ Strefa</button>
+                <!-- GRUPA RYSOWANIA -->
+                <div class="tool-separator">|</div>
+                <button id="btn-rectangle" class="tool-btn" data-tool="rectangle">▭ Prostokąt</button>
+                <button id="btn-line" class="tool-btn" data-tool="line">📏 Linia</button>
+                <button id="btn-polyline" class="tool-btn" data-tool="polyline">📈 Polilinia</button>
+                <button id="btn-polygon" class="tool-btn" data-tool="polygon">🔺 Poligon</button>
+                <button id="btn-curve" class="tool-btn" data-tool="curve">⎀ Krzywa</button>
+                <button id="btn-circle" class="tool-btn" data-tool="circle">⭕ Okrąg</button>
+                <div class="tool-separator">|</div>
+                <!-- GRUPA MODYFIKACJI -->
+                <button id="btn-move" class="tool-btn" data-tool="move">✥ Przesuń</button>
+                <button id="btn-rotate" class="tool-btn" data-tool="rotate">🔄 Obróć</button>
+                <button id="btn-edit-points" class="tool-btn" data-tool="edit">✏️ Edycja</button>
+                <button id="btn-scale" class="tool-btn" data-tool="scale">⚖️ Skaluj</button>
+                <button id="btn-delete" class="tool-btn" data-tool="delete">🗑️ Usuń</button>
+            </div>
+            <div class="workspace">
+                <div class="map-container">
+                    <canvas id="map-canvas"></canvas>
+                    <!-- DODAJMY PANEL NAWIGACJI -->
+                    <div class="map-navigation">
+                        <button id="btn-zoom-in">➕</button>
+                        <button id="btn-zoom-out">➖</button>
+                        <button id="btn-reset-view">🗺️</button>
+                        <span id="scale-display">Skala: 100%</span>
+                        <span id="coordinates-display">X: 0, Y: 0</span>
+                    </div>
+                </div>
+
+                <div class="properties-panel">
+                    <h3>Właściwości strefy</h3>
+                    <div id="zone-properties" class="hidden">
+                        <label>Nazwa strefy:
+                            <input type="text" id="zone-name" placeholder="Nazwa...">
+                        </label>
+                        <div class="direction-editor">
+                            <h4>Kierunki audio:</h4>
+                            <div id="direction-list"></div>
+                            <button id="btn-add-direction">+ Dodaj kierunek</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="file" id="file-input" accept=".svg,.json" style="display: none;">
+    <script src="js/vector-editor.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/simple-map-editor.js"></script>
+    <script src="js/app.js"></script>
+        <!-- Core -->
+    <script src="js/core/Project.js"></script>
+    <script src="js/core/Zone.js"></script>
+    <script src="js/core/AudioManager.js"></script>
+    
+    <!-- Components -->
+    <script src="js/components/MapCanvas.js"></script>
+    <script src="js/components/ZoneEditor.js"></script>
+    <script src="js/components/AudioLibrary.js"></script>
+    <script src="js/components/Toolbox.js"></script>
+    
+    <!-- Utils -->
+    <script src="js/utils/export.js"></script>
+    <script src="js/utils/svgImport.js"></script>
+    
+    <!-- Main -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
